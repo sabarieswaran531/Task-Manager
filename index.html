@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Task Manager</h1>
+
+    <form id="task-form" class="task-form">
+      <label for="task-input" class="sr-only">New task</label>
+      <input id="task-input" type="text" placeholder="What needs to be done?" maxlength="200" required />
+      <label for="priority" class="sr-only">Priority</label>
+      <select id="priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <button type="submit">Add</button>
+    </form>
+
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button type="button" data-filter="all" class="active">All</button>
+        <button type="button" data-filter="active">Active</button>
+        <button type="button" data-filter="completed">Completed</button>
+      </div>
+      <span id="counter" aria-live="polite"></span>
+    </div>
+
+    <ul id="task-list" class="task-list"></ul>
+    <p id="empty" class="empty">No tasks yet.</p>
+
+    <button type="button" id="clear-completed" class="link-btn">Clear completed</button>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
