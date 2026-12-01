@@ -68,6 +68,9 @@ function render() {
   const remaining = tasks.filter((t) => !t.completed).length;
   counter.textContent = `${remaining} item${remaining === 1 ? "" : "s"} left`;
   empty.hidden = visible.length > 0;
+  if (tasks.length === 0) empty.textContent = "No tasks yet.";
+  else if (filter === "active") empty.textContent = "No active tasks — nice work!";
+  else empty.textContent = "No completed tasks.";
 }
 
 form.addEventListener("submit", (e) => {
