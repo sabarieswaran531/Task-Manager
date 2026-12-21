@@ -68,6 +68,8 @@ function render() {
   const remaining = tasks.filter((t) => !t.completed).length;
   counter.textContent = `${remaining} item${remaining === 1 ? "" : "s"} left`;
   empty.hidden = visible.length > 0;
+  empty.textContent =
+    tasks.length === 0 ? "No tasks yet." : `No ${filter} tasks.`;
 }
 
 form.addEventListener("submit", (e) => {
