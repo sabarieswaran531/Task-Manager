@@ -13,7 +13,8 @@ let filter = "all";
 
 function load() {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(data) ? data : [];
   } catch {
     return [];
   }
